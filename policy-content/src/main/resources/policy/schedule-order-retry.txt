@@ -1,0 +1,5 @@
+Topic: scheduleOrder retry and partial scheduling
+
+When scheduleOrder returns partial success, the order may enter partially-scheduled. Recovery should focus on failed lines: check inventory, ATP, and line-level fulfilment nodes.
+A second scheduleOrder call should attempt remaining lines that are not yet line-scheduled; idempotent success on already-scheduled lines is acceptable behaviour for demos.
+After changing lines or inventory assumptions, call scheduleOrder again rather than skipping scheduling.

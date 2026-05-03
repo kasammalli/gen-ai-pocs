@@ -1,0 +1,6 @@
+Topic: shipping gate
+
+Orders in status payment-authorisation-failed or partially-scheduled must not transition to shipped.
+These statuses are distinct for observability but equivalent for the no-ship rule until resolved.
+Resolve payment or full scheduling first. Only scheduled (fully allocated per scheduling rules) orders may proceed toward shipment when all other business checks pass.
+If changeOrder is used to move toward shipped, reject or avoid that path while the shipping gate statuses apply; use getOrderStatus to verify before advising shipment.

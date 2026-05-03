@@ -1,0 +1,22 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: mcp-server
+  ai:
+    mcp:
+      server:
+        name: order-recovery-mcp
+        version: 1.0.0
+        type: SYNC
+        instructions: >-
+          Tools for order recovery: orders, inventory, policy search, customer notification (demo).
+
+services:
+  order-base-url: http://localhost:8082
+  inventory-base-url: http://localhost:8081
+
+# When set, searchPolicy calls chat-agent embedding RAG (same OpenAI key as chat-agent).
+policy:
+  chat-agent-base-url: http://localhost:8080

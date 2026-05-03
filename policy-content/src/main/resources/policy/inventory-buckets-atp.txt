@@ -1,0 +1,6 @@
+Topic: inventory buckets and ATP
+
+Stock is tracked per itemId and fulfilment node in buckets: onhand, allocated, and reserved.
+Allocation moves quantity from onhand toward allocated for scheduling flows.
+getAvailableToPromise supports a list of item ids (bulk) or a single itemId with fulfilmentNode; choose the mode that matches the customer question.
+Use checkInventory when a direct bucket quantity is needed for explanation or diagnostics.

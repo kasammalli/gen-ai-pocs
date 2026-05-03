@@ -1,0 +1,5 @@
+Topic: observability and security
+
+Propagate or reference correlation identifiers with orderId in summaries to support audit trails.
+Tool and microservice logs should include orderId and tool names; they must not include full payment account numbers.
+Assume single-tenant demo semantics unless a deployment adds explicit tenancy checks; still avoid exposing one customer’s orderId in another customer’s session.

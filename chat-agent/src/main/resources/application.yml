@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: chat-agent
+  ai:
+    mcp:
+      client:
+        enabled: false
+    openai:
+      # Set OPENAI_API_KEY in the environment (see README). Do not commit real keys.
+      api-key: ${OPENAI_API_KEY:}
+      chat:
+        options:
+          model: gpt-4o-mini
+      embedding:
+        options:
+          model: text-embedding-3-small
+
+# Embabel reads this property; keep aligned with spring.ai.openai.api-key above.
+embabel:
+  agent:
+    platform:
+      models:
+        openai:
+          api-key: ${spring.ai.openai.api-key}
+
+services:
+  order-base-url: http://localhost:8082
+  inventory-base-url: http://localhost:8081

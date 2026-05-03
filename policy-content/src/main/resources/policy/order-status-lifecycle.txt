@@ -1,0 +1,6 @@
+Topic: order status lifecycle
+
+Allowed order statuses include created, payment-authorised, payment-authorisation-failed, scheduled, partially-scheduled, shipped, and delivered.
+Typical recovery flow: inspect getOrderStatus, then validateOrderPayment when payment must be confirmed, then scheduleOrder to drive toward scheduled or partially-scheduled.
+partially-scheduled means some lines allocated and scheduled successfully and others not; scheduled means scheduling completed for all applicable lines per service rules.
+Do not assume shipped or delivered without confirming status after tool calls.

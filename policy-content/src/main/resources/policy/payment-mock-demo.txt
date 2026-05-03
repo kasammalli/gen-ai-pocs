@@ -1,0 +1,5 @@
+Topic: mock payment authorisation (demo)
+
+Payment validation is performed by the order service mock, not by the agent inventing outcomes.
+One designated demo primary account number always fails authorisation to exercise failure paths; other demo values succeed unless product documentation states otherwise.
+The agent must not log or repeat full PAN values; refer to orders only via orderId and masked hints when speaking to customers.

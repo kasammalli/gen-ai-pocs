@@ -1,0 +1,7 @@
+Topic: inventory unavailable / scheduling
+
+If scheduling fails for some lines or the order becomes partially-scheduled, treat remaining unscheduled lines as the primary recovery target.
+Consult available-to-promise (ATP) by item and fulfilment node using getAvailableToPromise in both modes: bulk list of item ids, or a single itemId plus fulfilmentNode pair.
+Consider updating fulfilment nodes on affected order lines when ATP shows stock elsewhere, then re-run scheduleOrder to attempt remaining lines.
+Partially-scheduled orders must not ship until fully scheduled per shipping gate policy.
+Inventory buckets onhand, allocated, and reserved affect what is available to promise versus what is already committed; interpret ATP output together with order line nodes.

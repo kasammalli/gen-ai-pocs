@@ -1,0 +1,7 @@
+Topic: payment failure handling
+
+If payment authorisation fails, do not ship the order and do not treat the order as releasable for scheduling-dependent shipment gates.
+Ask the customer for an alternate payment method when policy or workflow requires human-provided data.
+Update payment details on the order only after the customer provides them, then call validateOrderPayment before scheduling or shipping.
+Do not proceed to scheduleOrder for recovery until payment is in a payment-authorised state when the business path requires it.
+Log correlation id with order id for audit. Never echo full card numbers in logs or chat transcripts; masked last four digits are acceptable for operator confirmation only.

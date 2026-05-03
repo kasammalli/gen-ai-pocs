@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Order recovery chat</title>
+  <link rel="stylesheet" href="/chat-ui.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Order recovery chat</h1>
+      <p class="subtitle">Talks to <code>POST /api/chat</code> on this server. Create an order first, then use the same order id here.</p>
+    </header>
+
+    <section class="panel settings">
+      <label class="field">
+        <span class="label">Order id</span>
+        <input type="text" id="orderId" placeholder="e.g. ORD-DEMO-1" autocomplete="off" />
+      </label>
+      <label class="field">
+        <span class="label">API base (optional)</span>
+        <input type="url" id="apiBase" placeholder="Leave empty for this origin" autocomplete="off" />
+      </label>
+      <button type="button" class="btn secondary" id="saveSettings">Save session</button>
+    </section>
+
+    <main class="panel thread" id="thread" aria-live="polite"></main>
+
+    <section class="panel composer">
+      <label class="field grow">
+        <span class="label">Message</span>
+        <textarea id="message" rows="3" placeholder="Describe what you need (e.g. recover this order: check policy, payment, scheduling.)"></textarea>
+      </label>
+      <div class="composer-actions">
+        <button type="button" class="btn primary" id="send">Send</button>
+        <span class="hint" id="status"></span>
+      </div>
+    </section>
+
+    <div class="toast" id="toast" role="status" hidden></div>
+  </div>
+  <script src="/chat-ui.js"></script>
+</body>
+</html>

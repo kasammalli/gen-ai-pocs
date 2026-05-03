@@ -1,0 +1,12 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: order-service
+  data:
+    mongodb:
+      uri: ${ORDER_SERVICE_MONGODB_URI:mongodb://localhost:27017/order_service}
+
+inventory:
+  base-url: http://localhost:8081

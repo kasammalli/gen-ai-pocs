@@ -1,0 +1,5 @@
+Topic: customer communication and notification
+
+There may be no separate notifyCustomer system tool in all deployments; acceptable approaches include clear in-chat status updates, summaries after tool calls, and askCustomer when a human decision is required.
+When policy requires informing the customer of a blocker (payment, inventory, shipping gate), state the blocker plainly and the next concrete action they or the agent will take.
+For demo stacks, consider chat responses sufficient notification unless an external notifier is integrated.
